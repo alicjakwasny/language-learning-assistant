@@ -37,3 +37,19 @@ def test_extra_field_forbidden():
             translation="dom",
             extra_field="not allowed"
         )
+
+def test_empty_word_rejected():
+    with pytest.raises(ValidationError):
+        card = FlashcardModel(
+            language="French",
+            word="",
+            translation="dom"
+        )
+
+def test_whitespace_word_rejected():
+    with pytest.raises(ValidationError):
+        card = FlashcardModel(
+            language="French",
+            word="   ",
+            translation="dom"
+        )
