@@ -17,7 +17,7 @@ def create_test_table(connection):
 
 def test_add_flashcard(connection):
     card = FlashcardModel(
-        language="French",
+        language="fr",
         word="la maison",
         translation="dom",
         part_of_speech="noun",
@@ -26,7 +26,7 @@ def test_add_flashcard(connection):
     )
     flashcard_id = add_flashcard(connection, card)
     cards = get_flashcards(connection)
-    assert cards[0].language == "French"
+    assert cards[0].language == "fr"
     assert cards[0].word == "la maison"
     assert cards[0].translation == "dom"
     assert cards[0].part_of_speech == "noun"
@@ -35,7 +35,7 @@ def test_add_flashcard(connection):
 
 def test_update_flashcard(connection):
     card = FlashcardModel(
-        language="French",
+        language="fr",
         word = "le chat",
         translation = "kot",
         part_of_speech = "noun",
@@ -51,7 +51,7 @@ def test_update_flashcard(connection):
 
 def test_delete_flashcard(connection):
     card = FlashcardModel(
-        language="French",
+        language="fr",
         word = "le chien",
         translation = "pies",
         part_of_speech = "noun",
@@ -64,7 +64,7 @@ def test_delete_flashcard(connection):
 
 def test_update_wrong_flashcard(connection):
     card = FlashcardModel(
-        language="French",
+        language="fr",
         word = "le chat",
         translation = "kot",
         part_of_speech = "noun",
@@ -78,7 +78,7 @@ def test_update_wrong_flashcard(connection):
 
 def test_delete_wrong_flashcard(connection):
     card = FlashcardModel(
-            language="French",
+            language="fr",
             word = "le chien",
             translation = "pies",
             part_of_speech = "noun",
