@@ -1,112 +1,70 @@
-from src.flashcard import Flashcard
-from src.flashcard_json import (
-    flashcard_to_dict,
-    dict_to_flashcard,
-    flashcard_to_json,
-    json_to_flashcard,
-)
+from src.flashcard_model import FlashcardModel
 
-def test_flashcard_to_dict():
-    card = Flashcard(
-        language="French",
-        word="la maison",
-        translation="dom",
-        part_of_speech="noun",
-        gender="feminine",
-        example="J'aime ma maison."
-    )
+def valid_flashcard_data():
+    return {
+        "language": "fr",
+        "word": "la maison",
+        "translation": "dom",
+        "part_of_speech": "noun",
+        "gender": "feminine",
+        "example": "J'aime ma maison."
+    }
 
-    card_dict = flashcard_to_dict(card)
+
+def test_model_dump():       # flashcard to dict
+    card = FlashcardModel(**valid_flashcard_data())
+
+    card_dict = card.model_dump()
 
     assert isinstance(card_dict, dict)
-    assert card_dict["language"] == "French"
+    assert card_dict["language"] == "fr"
     assert card_dict["word"] == "la maison"
     assert card_dict["translation"] == "dom"
     assert card_dict["gender"] == "feminine"
 
+def test_model_validate():
+    card_dict = valid_flashcard_data()
 
-def test_dict_to_flashcard():
-    card_dict = {"language": "French",
-                 "word": "la maison",
-                 "translation": "dom",
-                 "part_of_speech": "noun",
-                 "gender": "feminine",
-                 "example": "J'aime ma maison."}
+    card = FlashcardModel.model_validate(card_dict)
 
-    card = dict_to_flashcard(card_dict)
-
-    assert isinstance(card, Flashcard)
-    assert card.language == "French"
+    assert isinstance(card, FlashcardModel)
     assert card.word == "la maison"
-    assert card.translation == "dom"
-    assert card.gender == "feminine"
-    card.example == "J'aime ma maison."
 
+def test_model_dump_json():
+    card = FlashcardModel(**valid_flashcard_data())
 
-def test_dict_flashcard_dict():
-    card_dict = {"language": "French",
-                 "word": "la maison",
-                 "translation": "dom",
-                 "part_of_speech": "noun",
-                 "gender": "feminine",
-                 "example": "J'aime ma maison."}
-
-    card = dict_to_flashcard(card_dict)
-    card_dict_converted = flashcard_to_dict(card)
-
-    assert card_dict == card_dict_converted
-
-def test_flashcard_json_conversion():
-    card = Flashcard(
-        language="French",
-        word="la maison",
-        translation="dom",
-        part_of_speech="noun",
-        gender="feminine",
-        example="J'aime ma maison."
-    )
-
-    json_str = flashcard_to_json(card)
+    json_str = card.model_dump_json()
 
     assert isinstance(json_str, str)
+    assert '"word":"la maison"' in json_str
 
-def test_json_flashcard_conversion():
-    json_str = '{"language": "French", "word": "la maison", "translation": "dom"}'
+def test_model_validate_json():
+    card = FlashcardModel(**valid_flashcard_data())
+    json_str = card.model_dump_json()
 
-    card = json_to_flashcard(json_str)
-    
-    assert isinstance(card, Flashcard)
+    card_converted = FlashcardModel.model_validate_json(json_str)
+
+    assert isinstance(card_converted, FlashcardModel)
+    assert card_converted.word == card.word
 
 def test_flashcard_json_round_trip():
-    card = Flashcard(
-        language="French",
-        word="la maison",
-        translation="dom",
-        part_of_speech="noun",
-        gender="feminine",
-        example="J'aime ma maison."
-    )
+    card = FlashcardModel(**valid_flashcard_data())
 
-    json_str = flashcard_to_json(card)
-    card_converted = json_to_flashcard(json_str)
+    json_str = card.model_dump_json()
+    card_converted = FlashcardModel.model_validate_json(json_str)
 
-    assert card.language == card_converted.language
-    assert card.word == card_converted.word
-    assert card.translation == card_converted.translation
-    assert card.part_of_speech == card_converted.part_of_speech
-    assert card.gender == card_converted.gender
-    assert card.example == card_converted.example
+    assert card == card_converted
 
 def test_flashcard_unicode():
-    card = Flashcard(
-        language = "Korean",
-        word = "집",
-        translation = "dom"
-    )
+    data = valid_flashcard_data()
 
-    json_str = flashcard_to_json(card)
-    card_converted = json_to_flashcard(json_str)
+    data["language"] = "ko"
+    data["word"] = "집"
+    data["translation"] = "dom"
 
-    assert card.language == card_converted.language
-    assert card.word == card_converted.word
-    assert card.translation == card_converted.translation
+    card = FlashcardModel(**data)
+
+    json_str = card.model_dump_json()
+    card_converted = FlashcardModel.model_validate_json(json_str)
+
+    assert card == card_converted

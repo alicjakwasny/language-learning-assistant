@@ -1,53 +1,39 @@
-from src.flashcard import Flashcard
+from src.flashcard_model import FlashcardModel
+
+def valid_flashcard_data():
+    return {
+        "language": "fr",
+        "word": "la maison",
+        "translation": "dom",
+        "part_of_speech": "noun",
+        "gender": "feminine",
+        "example": "J'aime ma maison."
+    }
 
 def test_flashcard_creation():
-    card = Flashcard(
-        language="French",
-        word="la maison",
-        translation="dom",
-        part_of_speech="noun",
-        gender="feminine",
-        example="J'aime ma maison."
-    )
+    card = FlashcardModel(**valid_flashcard_data())
 
-    assert card.language == "French"
+    assert card.language == "fr"
     assert card.word == "la maison"
     assert card.translation == "dom"
     assert card.part_of_speech == "noun"
     assert card.gender == "feminine"
+    assert card.example == "J'aime ma maison."
 
-def test_flashcard_optional_fields():
-    card = Flashcard(
-        language = "Korean",
-        word = "집",
-        translation = "dom"
-    )
+def test_flashcard_none_gender():
+    data = valid_flashcard_data()
+    data["part_of_speech"] = "adjective"
+    data["gender"] = None
 
-    assert card.language == "Korean"
-    assert card.word == "집"
-    assert card.translation == "dom"
-    assert card.part_of_speech is None
+    card = FlashcardModel(**data)
+
     assert card.gender is None
-    assert card.example is None
 
 def test_flashcard_modification():
-    card1 = Flashcard(
-            language="French",
-            word="la maison",
-            translation="dom",
-            part_of_speech="noun",
-            gender="feminine",
-            example="J'aime ma maison."
-        )
+    card = FlashcardModel(**valid_flashcard_data())
 
-    card2 = Flashcard(
-            language = "Korean",
-            word = "집",
-            translation = "dom"
-        )
-    
-    card1.word = "le chat"
-    card2.translation = "domek"
+    card.word = "le chat"
+    card.translation = "kot"
 
-    assert card1.word == "le chat"
-    assert card2.translation == "domek"
+    assert card.word == "le chat"
+    assert card.translation == "kot"
