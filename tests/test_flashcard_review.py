@@ -1,16 +1,8 @@
 from src.flashcard_model import FlashcardModel
 from src.flashcard_review import accept_flashcard, edit_flashcard
-from src.database import create_flashcards_table, get_flashcards
-import pytest, sqlite3
+from src.database import get_flashcards
+import pytest
 from pydantic import ValidationError
-
-@pytest.fixture
-def connection(tmp_path):
-    db_path = tmp_path / "test_flashcards.db"
-    connection = sqlite3.connect(db_path)
-    create_flashcards_table(connection)
-    yield connection
-    connection.close()
 
 def valid_flashcard_data():
     return {
