@@ -40,14 +40,14 @@ def test_user_action_invalid_input(capsys):
 
 def test_flashcard_edit(capsys):
     card = FlashcardModel(**valid_flashcard_data())
-    with patch("builtins.input", side_effect=["word", "la voiture", "T"]):
+    with patch("builtins.input", side_effect=["1", "la voiture", "T"]):
         new_card = get_flashcard_edit(card)
     assert new_card.word == "la voiture"
     assert card.word == "la maison"
 
 def test_flashcard_edit_invalid_field(capsys):
     card = FlashcardModel(**valid_flashcard_data())
-    with patch("builtins.input", side_effect=["słowo", "word", "la voiture", "T"]):
+    with patch("builtins.input", side_effect=["8", "1", "la voiture", "T"]):
         new_card = get_flashcard_edit(card)
         captured = capsys.readouterr()
         assert "Niepoprawne dane. Spróbuj ponownie." in captured.out
@@ -56,7 +56,7 @@ def test_flashcard_edit_invalid_field(capsys):
 
 def test_flashcard_edit_invalid_value(capsys):
     card = FlashcardModel(**valid_flashcard_data())
-    with patch("builtins.input", side_effect=["gender", "unknown", "gender", "masculine", "T"]):
+    with patch("builtins.input", side_effect=["4", "unknown", "4", "masculine", "T"]):
         new_card = get_flashcard_edit(card)
         captured = capsys.readouterr()
         assert "Niepoprawne dane. Spróbuj ponownie." in captured.out
@@ -65,7 +65,7 @@ def test_flashcard_edit_invalid_value(capsys):
 
 def test_flashcad_edit_multimple_fields():
     card = FlashcardModel(**valid_flashcard_data())
-    with patch("builtins.input", side_effect=["word", "la voiture", "N", "translation", "samochód", "T"]):
+    with patch("builtins.input", side_effect=["1", "la voiture", "N", "2", "samochód", "T"]):
         new_card = get_flashcard_edit(card)
     assert card.word == "la maison"
     assert card.translation == "dom"
@@ -88,7 +88,7 @@ def test_review_flashcards_discard(connection):
 
 def test_review_flashcards_edit(connection):
     card = FlashcardModel(**valid_flashcard_data())
-    with patch("builtins.input", side_effect=["E", "word", "la voiture", "T", "A"]):
+    with patch("builtins.input", side_effect=["E", "1", "la voiture", "T", "A"]):
         review_flashcards(connection, [card])
     saved_cards = get_flashcards(connection)
     assert saved_cards[0].word == "la voiture"

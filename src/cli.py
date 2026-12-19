@@ -24,16 +24,22 @@ def get_user_action():
 
 def get_flashcard_edit(card: FlashcardModel):
     new_card = card
+
     editable_fields = {
-        "word", "translation", "part_of_speech", "gender", "example"
+        "1": "word",
+        "2": "translation",
+        "3": "part_of_speech",
+        "4": "gender",
+        "5": "example"
     }
 
     while True:
-        print('Które pole chcesz zmienić? (word, translation, part_of_speech, gender, example)')
+        print('Które pole chcesz zmienić?\n[1] Słowo\n[2] Tłumaczenie\n[3] Część mowy\n[4] Rodzaj gramatyczny\n[5] Przykład\n')
         field = input().strip().lower()
         if field not in editable_fields:
             print("Niepoprawne dane. Spróbuj ponownie.")
             continue
+        field = editable_fields[field]
         print('Podaj nową wartość:')
         value = input().strip()
         try:
