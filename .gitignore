@@ -1,7 +1,18 @@
+# Virtual environment
 .venv/
+.venv_*/
+
+# Python
 __pycache__/
 *.py[cod]
+
+# Environment variables
 .env
+
+# Local data
+data/*.db
 data/uploads/
 data/processed/
+
+# Tests
 .pytest_cache/
