@@ -19,7 +19,7 @@ def generate_response(prompt: str, model:str = "gemma3:4b") -> str:
         method="POST"
     )
 
-    with urlopen(request) as response:
+    with urlopen(request, timeout=120) as response:
         result = json.loads(response.read().decode("utf-8"))
 
         return result["response"]
