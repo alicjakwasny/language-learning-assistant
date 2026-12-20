@@ -1,5 +1,7 @@
 # Language Learning Assistant
 
+[![Run tests](https://github.com/alicjakwasny/language-learning-assistant/actions/workflows/tests.yml/badge.svg)](https://github.com/alicjakwasny/language-learning-assistant/actions/workflows/tests.yml)
+
 A local, AI-powered application that converts photos of language-learning materials into editable flashcards. It combines OCR, large language models and structured data validation to automate vocabulary extraction while keeping the user in control of the final result.
 
 ## Features
@@ -124,6 +126,7 @@ The tests cover:
 
 ## Project Structure
 
+```text
 language-learning-assistant/
 ├── data/                   # Local database and image data
 ├── docs/                   # Project documentation
@@ -131,10 +134,14 @@ language-learning-assistant/
 ├── src/                    # Application source code
 │   └── prompts/            # LLM prompts
 ├── tests/                  # Automated tests
+├── .github/
+│   └── workflows/          # GitHub Actions workflows
 ├── main.py                 # Application entry point
 ├── requirements.txt        # Python dependencies
 ├── pytest.ini              # Pytest configuration
-└── README.md
+├── README.md
+└── LICENSE
+```
 
 ## Architecture
 
