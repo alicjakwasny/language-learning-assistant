@@ -1,4 +1,5 @@
 import json
+import pytest
 from src.pipeline import process_text, process_image
 from unittest.mock import patch
 from src.flashcard_model import FlashcardModel
@@ -62,3 +63,24 @@ def test_process_image():
             assert flashcards[0].gender == "feminine"
             assert flashcards[0].example == "La santé est importante."
             assert low_confidence == low_confidence_words
+
+def test_process_image_empty_text():
+    img_path = "/data/uploads/sante.jpg"
+    
+    ocr_text = ""
+    low_confidence_words = []
+    
+    with patch("src.pipeline.extract_text_with_confidence", return_value=(ocr_text, low_confidence_words)):
+        with patch("src.pipeline.process_text") as mock_process_text:
+            with pytest.raises(ValueError):
+                process_image(img_path)
+                
+            mock_process_text.assert_not_called()
+
+def test_process_image_nonexistent_file():
+    img_path = "idonotexist.jpg"
+    with patch("src.pipeline.process_text") as mock_process_text:
+        with pytest.raises(FileNotFoundError):
+            process_image(img_path)
+        mock_process_text.assert_not_called()
+    
