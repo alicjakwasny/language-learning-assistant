@@ -24,6 +24,11 @@ ZASADY:
 18. Język określaj kodem ISO 639-1.
 19. Do określenia rodzaju używaj wyłącznie: masculine, feminine, neuter lub null.
 20. Przymiotniki zapisuj w formie podstawowej, w rodzaju męskim liczby pojedynczej. Rzeczowniki zapisuj w formie słownikowej, w liczbie pojedynczej, z odpowiednim rodzajnikiem. Nie zmieniaj ich rodzaju gramatycznego. Na przykład: équilibrée → équilibré, essentielle → essentiel,la santé pozostaje la santé, l'alimentation pozostaje l'alimentation.
+21. WAŻNE — FORMAT POLA GENDER:
+- Jeśli gender nie dotyczy danego słowa, zwracaj JSON null.
+- Używaj rzeczywistej wartości null, a nie tekstu "null".
+- Przykład poprawny: "gender": null
+- Przykład niepoprawny: "gender": "null"
 
 FORMAT ODPOWIEDZI:
 
@@ -38,7 +43,3 @@ Każdy obiekt musi zawierać następujące pola:
 
 Nie dodawaj komentarzy, wyjaśnień ani formatowania Markdown.
 
-
-Przeanalizuj następujący tekst:
-
-Je fais très attention à ma santé. Je déteste être malade, mais j'essaie toujours de manger sainement. Je pense qu'une alimentation équilibrée est essentielle pour avoir de l'énergie.
